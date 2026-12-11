@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoPoints · Demo para clase</title>
+  <style>
+    :root{color-scheme:light;--green:#176b45;--green2:#e7f4eb;--ink:#1c3027;--muted:#607268;--line:#d8e5dc;--paper:#fff;--bg:#f3f8f3;--gold:#f1bf59}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+    header{background:var(--green);color:#fff;padding:18px max(22px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:1.3rem;font-weight:800;letter-spacing:.02em}.brand span{margin-right:8px}header small{display:block;color:#d5eadb;font-size:.8rem;font-weight:500}
+    main{max-width:1000px;margin:28px auto;padding:0 18px 46px}.demo-banner{background:#fff5dc;border:1px solid #e8cf87;border-radius:12px;padding:12px 16px;margin-bottom:20px;color:#684e17;font-weight:650}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}button{font:inherit;cursor:pointer}.tab,.button{border:0;border-radius:9px;padding:10px 16px;font-weight:700}.tab{background:#e5eee7;color:var(--green)}.tab.active,.button{background:var(--green);color:white}.button.secondary{background:#e5eee7;color:var(--green)}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #1c30270a}.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.eyebrow{color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 5px}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 9px}h2{font-size:1.2rem;margin:0 0 14px}.muted{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{background:var(--green2);border-radius:12px;padding:16px}.stat b{display:block;font-size:1.4rem;color:var(--green)}.trees{display:flex;gap:15px;flex-wrap:wrap}.tree{width:112px;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--muted)}.tree .icon{font-size:2rem;display:block;filter:grayscale(1)}.tree.grown .icon{filter:none}.badge{display:inline-block;background:#e9f2eb;color:var(--green);border-radius:99px;padding:4px 10px;font-size:.85rem;font-weight:700}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{border-left:3px solid var(--gold);padding:8px 12px}.step b{display:block}.notice{background:#f6f9f6;border:1px dashed #b9cbbd;border-radius:10px;padding:12px;color:var(--muted)}.certificate{max-width:680px;margin:14px auto;border:2px solid var(--green);padding:32px;background:#fff;text-align:center;position:relative}.certificate h1{font-family:Georgia,serif}.demo-stamp{display:inline-block;border:2px solid #b84936;color:#b84936;padding:5px 12px;font-weight:900;letter-spacing:.08em;transform:rotate(-3deg);margin:10px}.cert-details{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:24px 0}.cert-details span{display:block;color:var(--muted);font-size:.85rem}.cert-details b{font-size:1.1rem}.terms{max-width:520px;margin:22px auto;font-weight:650}.code{font-family:Consolas,monospace;background:#eff5f0;padding:6px 9px;border-radius:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}.hidden{display:none}footer{text-align:center;color:var(--muted);padding:10px 0 26px;font-size:.85rem}
+    @media(max-width:650px){main{margin-top:18px}.stats,.steps{grid-template-columns:1fr}.cert-details{gap:15px}.panel{padding:18px}}
+    @media print{body{background:#fff}.no-print,header,nav,.demo-banner,footer{display:none!important}main{max-width:none;margin:0;padding:0}.panel{border:0;box-shadow:none;padding:0}.certificate{margin:20mm auto;border:2px solid #176b45;page-break-inside:avoid}.demo-stamp{display:inline-block}}
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span>🌱</span>EcoPoints<small>Acciones pequeñas, impacto grande</small></div><div>Presentación en clase</div></header>
+  <main>
+    <div class="demo-banner">DEMO DE MUESTRA · Solo para presentar. El código y el comprobante de esta pantalla no son válidos para canjear puntos.</div>
+    <nav class="no-print" aria-label="Vistas de demostración">
+      <button class="tab active" data-view="student">Vista estudiante</button>
+      <button class="tab" data-view="teacher">Vista docente</button>
+      <button class="tab" data-view="receipt">Comprobante de ejemplo</button>
+    </nav>
+
+    <section id="student" class="view">
+      <div class="panel hero"><div><p class="eyebrow">Perfil de estudiante · Ejemplo</p><h1>Hola, Alex Ejemplo</h1><p class="muted">Grupo 2°A · Control DEMO-0001</p></div><button id="register" class="button no-print">Registrar siembra de muestra</button></div>
+      <div class="panel"><h2>Mi progreso</h2><div class="stats"><div class="stat"><b id="points">0</b>puntos canjeados</div><div class="stat"><b id="activities">0</b>actividades registradas</div><div class="stat"><b id="status">Sin solicitudes</b>estado</div></div><div class="trees"><div id="tree1" class="tree"><span class="icon">🌳</span>Árbol 1</div><div id="tree2" class="tree"><span class="icon">🌳</span>Árbol 2</div><div id="tree3" class="tree"><span class="icon">🌳</span>Árbol 3</div></div></div>
+      <div class="panel"><h2>Código de demostración</h2><p>Cuando el docente aprueba una actividad, se genera un código para el estudiante.</p><p id="code-area" class="notice">Primero registra una actividad de ejemplo. Luego cambia a “Vista docente” para simular la aprobación.</p><p id="code-line" class="hidden">Código de muestra: <code class="code">DEMO-NO-VALIDO</code> <button class="button secondary no-print" data-view="receipt">Ver comprobante</button></p></div>
+    </section>
+
+    <section id="teacher" class="view hidden">
+      <div class="panel"><p class="eyebrow">Panel docente · Ejemplo</p><h1>Solicitudes del grupo</h1><p class="muted">Esta pantalla ilustra cómo el personal docente revisa una actividad.</p></div>
+      <div class="panel"><h2>Solicitud de Alex Ejemplo</h2><p><b>Actividad:</b> Siembra de un árbol</p><p><b>Fecha:</b> 11/12/2026 · <b>Lugar:</b> Jardín escolar (ejemplo)</p><p><span id="teacher-status" class="badge">Pendiente de revisión</span></p><button id="approve" class="button no-print">Aprobar en la demo</button><p id="approval-note" class="notice hidden">Aprobada en esta demostración. Se muestra un código ficticio en la vista estudiante.</p></div>
+      <div class="panel"><h2>Flujo del sistema</h2><div class="steps"><div class="step"><b>1. Registro</b>El estudiante envía su actividad.</div><div class="step"><b>2. Revisión</b>El docente revisa y aprueba.</div><div class="step"><b>3. Canje</b>El estudiante recibe un comprobante.</div></div></div>
+    </section>
+
+    <section id="receipt" class="view hidden">
+      <div class="panel"><div class="certificate"><p class="eyebrow">EcoPoints · Comprobante de ejemplo</p><span class="demo-stamp">MUESTRA · NO VÁLIDO</span><h1>este papel es valido para un punto</h1><div class="cert-details"><div><span>Nombre del alumno</span><b>Alex Ejemplo</b></div><div><span>Número de control escolar</span><b>DEMO-0001</b></div></div><p class="terms">el punto es canjeable mostrando este papel y la credencial oficial de la escuela para verificar la identidad del alumno</p><p>Folio EcoPoints: <code class="code">DEMO-NO-VALIDO</code></p><p class="muted">Comprobante simulado para exposición escolar.</p></div><div class="actions no-print"><button class="button" onclick="window.print()">Imprimir ejemplo</button><button class="button secondary" data-view="student">Volver a estudiante</button></div></div>
+    </section>
+  </main>
+  <footer>Demo local de EcoPoints · No guarda ni envía información.</footer>
+  <script>
+    const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('[data-view]')];
+    function showView(id){views.forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('nav .tab').forEach(t=>t.classList.toggle('active',t.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+    tabs.forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+    document.querySelector('#register').addEventListener('click',()=>{document.querySelector('#activities').textContent='1';document.querySelector('#status').textContent='Pendiente';document.querySelector('#code-area').textContent='Actividad de muestra registrada. Cambia a “Vista docente” para aprobarla.';});
+    document.querySelector('#approve').addEventListener('click',()=>{document.querySelector('#teacher-status').textContent='Aprobada';document.querySelector('#approval-note').classList.remove('hidden');document.querySelector('#code-line').classList.remove('hidden');document.querySelector('#code-area').classList.add('hidden');document.querySelector('#status').textContent='Aprobada';document.querySelector('#points').textContent='1';document.querySelector('#tree1').classList.add('grown');});
+  </script>
+</body>
+</html>
